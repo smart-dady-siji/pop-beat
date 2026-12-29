@@ -1,0 +1,98 @@
+name: Build Android APK & AAB (POP BEAT!)
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base:
+        description: '24시간 클라우드 API 서버 주소 (기본값: https://pop-beat.onrender.com)'
+        required: false
+        default: 'https://pop-beat.onrender.com'
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configure Cloud API URL
+        run: |
+          API_URL="${{ github.event.inputs.api_base || 'https://pop-beat.onrender.com' }}"
+          if [ -n "$API_URL" ]; then
+            sed -i "s|export const API_BASE = '';|export const API_BASE = '${API_URL}';|" www/js/config.js
+          fi
+
+      - name: Install Capacitor & Add Android Platform
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Apply POP BEAT! App Icons & Portrait Lock
+        run: |
+          python3 -c "import PIL" 2>/dev/null || python3 -m pip install --break-system-packages --quiet pillow
+          python3 - <<'EOF'
+          import os, shutil
+          from PIL import Image
+
+          src = 'www/icon-512.png'
+          res_root = 'android/app/src/main/res'
+          anydpi = os.path.join(res_root, 'mipmap-anydpi-v26')
+          if os.path.exists(anydpi):
+              shutil.rmtree(anydpi)
+
+          sizes = {
+              'mipmap-mdpi': 48,
+              'mipmap-hdpi': 72,
+              'mipmap-xhdpi': 96,
+              'mipmap-xxhdpi': 144,
+              'mipmap-xxxhdpi': 192,
+          }
+          img = Image.open(src).convert('RGBA')
+          for folder, px in sizes.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              resized = img.resize((px, px), Image.LANCZOS)
+              for name in ('ic_launcher.png', 'ic_launcher_round.png'):
+                  resized.save(os.path.join(out_dir, name))
+
+          manifest_path = 'android/app/src/main/AndroidManifest.xml'
+          if os.path.exists(manifest_path):
+              txt = open(manifest_path, encoding='utf-8').read()
+              if 'screenOrientation' not in txt:
+                  txt = txt.replace('android:launchMode=', 'android:screenOrientation="portrait" android:launchMode=', 1)
+                  open(manifest_path, 'w', encoding='utf-8').write(txt)
+          print('Applied POP BEAT! icons & portrait lock.')
+          EOF
+
+      - name: Build Debug APK & Release AAB
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug bundleRelease
+
+      - name: Upload POP BEAT! Android APK (스마트폰 바로 설치용)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PopBeat-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload POP BEAT! Android AAB (구글 플레이 스토어 제출용)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PopBeat-PlayStore-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
