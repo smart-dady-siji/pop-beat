@@ -1,0 +1,30 @@
+{
+  "name": "POP BEAT! — 팝비트 2D 블록 퍼즐",
+  "short_name": "POP BEAT!",
+  "description": "리듬에 맞춰 블록을 채우고 콤보를 터뜨리는 8x8 모바일 블록 퍼즐 게임",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

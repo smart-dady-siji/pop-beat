@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="POP BEAT!" />
+  <title>POP BEAT! — 팝비트 2D 블록 퍼즐</title>
+  <meta name="description" content="리듬에 맞춰 블록을 채우고 콤보를 터뜨리세요! 클래식 · 로그라이크 · 타임어택 · 일일 챌린지 · 실시간 1:1 대결까지 즐길 수 있는 2D 퍼즐 아케이드" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="POP BEAT! (팝비트) — 리듬 콤보 블록 퍼즐" />
+  <meta property="og:description" content="클래식 · 로그라이크 유물 · 타임어택 · 12곡 감정 BGM · 실시간 1:1 얼음 대결까지! 지금 바로 도전해 보세요." />
+  <meta property="og:image" content="./og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="POP BEAT! (팝비트) — 리듬 콤보 블록 퍼즐" />
+  <meta name="twitter:description" content="블록을 채우고 콤보를 터뜨리세요! 실시간 1:1 대결 & 글로벌 순위표 지원" />
+  <meta name="twitter:image" content="./og-card.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- 🎨 귀여운 2.5D 카와이 커스텀 아이콘 스프라이트 (외부 이미지 0KB · 레티나 초선명) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <!-- 1. 🔄 회전: 미소 짓는 하늘색 스핀 큐브 버디 -->
+    <symbol id="ico-rotate" viewBox="0 0 36 36">
+      <path d="M18 4.5 A13.5 13.5 0 0 1 30.5 13" fill="none" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round"/>
+      <polygon points="32,8 32.2,15.5 25.4,13.6" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M18 31.5 A13.5 13.5 0 0 1 5.5 23" fill="none" stroke="#60a5fa" stroke-width="3.6" stroke-linecap="round"/>
+      <polygon points="4,28 3.8,20.5 10.6,22.4" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.4" stroke-linejoin="round"/>
+      <rect x="10.5" y="10.5" width="15" height="15" rx="4.5" fill="#7dd3fc" stroke="#0f172a" stroke-width="2"/>
+      <rect x="12.5" y="12" width="11" height="4.2" rx="2" fill="#ffffff" opacity="0.55"/>
+      <circle cx="15" cy="18.2" r="1.5" fill="#0f172a"/><circle cx="21" cy="18.2" r="1.5" fill="#0f172a"/>
+      <circle cx="14.5" cy="17.7" r="0.55" fill="#fff"/><circle cx="20.5" cy="17.7" r="0.55" fill="#fff"/>
+      <ellipse cx="13" cy="20.3" rx="1.6" ry="0.9" fill="#fb7185" opacity="0.7"/>
+      <ellipse cx="23" cy="20.3" rx="1.6" ry="0.9" fill="#fb7185" opacity="0.7"/>
+      <path d="M16.4 20.5 Q18 22.1 19.6 20.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 2. 💣 3×3 폭탄: 볼터치 꼬마 폭탄이 + 반짝 도화선 -->
+    <symbol id="ico-bomb3" viewBox="0 0 36 36">
+      <path d="M22 10 Q25.5 5 29.5 6.5" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M30.5 4 L31.6 6.4 L34 7.2 L31.6 8.2 L30.5 10.6 L29.4 8.2 L27 7.2 L29.4 6.4 Z" fill="#fde047" stroke="#b45309" stroke-width="1"/>
+      <rect x="15.5" y="7.5" width="7" height="4.5" rx="1.8" fill="#64748b" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="17.5" cy="21" r="11.2" fill="#334155" stroke="#0f172a" stroke-width="2.2"/>
+      <path d="M10.5 16.2 A8 8 0 0 1 17 12" fill="none" stroke="#94a3b8" stroke-width="2.8" stroke-linecap="round" opacity="0.7"/>
+      <circle cx="14" cy="21" r="1.8" fill="#ffffff"/><circle cx="21" cy="21" r="1.8" fill="#ffffff"/>
+      <circle cx="14.4" cy="21.2" r="0.95" fill="#0f172a"/><circle cx="21.4" cy="21.2" r="0.95" fill="#0f172a"/>
+      <ellipse cx="11.4" cy="23.5" rx="1.9" ry="1.1" fill="#fb7185" opacity="0.8"/>
+      <ellipse cx="23.6" cy="23.5" rx="1.9" ry="1.1" fill="#fb7185" opacity="0.8"/>
+      <path d="M15.8 24.4 Q17.5 26 19.2 24.4" fill="none" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 3. 🧨 5×5 폭탄: 왕별 메가 폭탄이 -->
+    <symbol id="ico-bomb5" viewBox="0 0 36 36">
+      <path d="M22 9.5 Q25.5 4 30 5.5" fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M30.5 2.2 L32 5.4 L35 6.4 L32 7.6 L30.5 10.8 L29 7.6 L26 6.4 L29 5.4 Z" fill="#fef08a" stroke="#ea580c" stroke-width="1.1"/>
+      <rect x="14" y="7" width="8" height="4.8" rx="2" fill="#fbbf24" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="17.5" cy="21.2" r="11.4" fill="#f43f5e" stroke="#0f172a" stroke-width="2.2"/>
+      <path d="M7.2 21.8 Q17.5 25.5 27.8 21.8" fill="none" stroke="#fde047" stroke-width="3.2"/>
+      <ellipse cx="13.5" cy="14.6" rx="4.2" ry="2.2" transform="rotate(-24 13.5 14.6)" fill="#ffffff" opacity="0.48"/>
+      <path d="M12.2 19.2 L15 20.5 L12.2 21.8" fill="none" stroke="#0f172a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22.8 19.2 L20 20.5 L22.8 21.8" fill="none" stroke="#0f172a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="11.2" cy="23.4" rx="1.8" ry="1" fill="#fde047" opacity="0.9"/>
+      <ellipse cx="23.8" cy="23.4" rx="1.8" ry="1" fill="#fde047" opacity="0.9"/>
+      <path d="M15.4 25.8 Q17.5 28 19.6 25.8" fill="#0f172a"/>
+    </symbol>
+
+    <!-- 4. 🎲 교체: 웃는 파스텔 럭키 주사위 -->
+    <symbol id="ico-reroll" viewBox="0 0 36 36">
+      <rect x="5.5" y="6.5" width="25" height="24" rx="7" fill="#a855f7" stroke="#0f172a" stroke-width="2.2"/>
+      <rect x="5.5" y="5.5" width="25" height="21.5" rx="7" fill="#d8b4fe" stroke="#0f172a" stroke-width="2.2"/>
+      <rect x="9" y="7.8" width="18" height="4.5" rx="2.2" fill="#ffffff" opacity="0.55"/>
+      <circle cx="11" cy="11.5" r="2" fill="#f43f5e"/>
+      <circle cx="25" cy="11.5" r="2" fill="#38bdf8"/>
+      <circle cx="14.5" cy="17.5" r="1.7" fill="#0f172a"/><circle cx="21.5" cy="17.5" r="1.7" fill="#0f172a"/>
+      <circle cx="14" cy="17" r="0.6" fill="#fff"/><circle cx="21" cy="17" r="0.6" fill="#fff"/>
+      <ellipse cx="11.6" cy="20" rx="2" ry="1.1" fill="#fb7185" opacity="0.8"/>
+      <ellipse cx="24.4" cy="20" rx="2" ry="1.1" fill="#fb7185" opacity="0.8"/>
+      <path d="M16 20.4 Q18 22.6 20 20.4" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 5. ⚡ 십자 레이저: 반짝 번개 별 버디 -->
+    <symbol id="ico-laser" viewBox="0 0 36 36">
+      <line x1="18" y1="2.5" x2="18" y2="33.5" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" opacity="0.85"/>
+      <line x1="2.5" y1="18" x2="33.5" y2="18" stroke="#38bdf8" stroke-width="3.6" stroke-linecap="round" opacity="0.85"/>
+      <path d="M18 4.8 L21.8 13 L30.8 14 L24.1 20.2 L26 29.2 L18 24.7 L10 29.2 L11.9 20.2 L5.2 14 L14.2 13 Z" fill="#fde047" stroke="#0f172a" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="15.2" cy="17.6" r="1.5" fill="#0f172a"/><circle cx="20.8" cy="17.6" r="1.5" fill="#0f172a"/>
+      <circle cx="14.7" cy="17.1" r="0.55" fill="#fff"/><circle cx="20.3" cy="17.1" r="0.55" fill="#fff"/>
+      <ellipse cx="13" cy="19.8" rx="1.6" ry="0.9" fill="#fb7185" opacity="0.85"/>
+      <ellipse cx="23" cy="19.8" rx="1.6" ry="0.9" fill="#fb7185" opacity="0.85"/>
+      <path d="M16.4 20.2 Q18 21.8 19.6 20.2" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 6. 클래식 모드: 스마일 입체 큐브 버디 -->
+    <symbol id="ico-mode-classic" viewBox="0 0 36 36">
+      <rect x="5" y="7" width="26" height="24.5" rx="7.5" fill="#0284c7" stroke="#0f172a" stroke-width="2.2"/>
+      <rect x="5" y="5" width="26" height="22" rx="7.5" fill="#38bdf8" stroke="#0f172a" stroke-width="2.2"/>
+      <rect x="9" y="7.5" width="18" height="5.5" rx="2.7" fill="#ffffff" opacity="0.48"/>
+      <circle cx="13.8" cy="16.8" r="1.9" fill="#0f172a"/><circle cx="22.2" cy="16.8" r="1.9" fill="#0f172a"/>
+      <circle cx="13.2" cy="16.2" r="0.7" fill="#fff"/><circle cx="21.6" cy="16.2" r="0.7" fill="#fff"/>
+      <ellipse cx="10.8" cy="19.6" rx="2.1" ry="1.2" fill="#fda4af" opacity="0.85"/>
+      <ellipse cx="25.2" cy="19.6" rx="2.1" ry="1.2" fill="#fda4af" opacity="0.85"/>
+      <path d="M15.6 19.8 Q18 22.4 20.4 19.8" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 7. 로그라이크 모드: 보라 유물 크리스탈 + 미니 검 -->
+    <symbol id="ico-mode-rogue" viewBox="0 0 36 36">
+      <polygon points="18,3.5 30,13.5 25.5,31 10.5,31 6,13.5" fill="#9333ea" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="18,4.8 28.5,13.8 24.5,27 11.5,27 7.5,13.8" fill="#c084fc"/>
+      <polygon points="18,5.5 24,13.5 18,16 12,13.5" fill="#f3e8ff" opacity="0.65"/>
+      <circle cx="14.2" cy="18.8" r="1.8" fill="#0f172a"/><circle cx="21.8" cy="18.8" r="1.8" fill="#0f172a"/>
+      <circle cx="13.7" cy="18.2" r="0.65" fill="#fff"/><circle cx="21.3" cy="18.2" r="0.65" fill="#fff"/>
+      <ellipse cx="11.5" cy="21.4" rx="1.9" ry="1" fill="#f472b6" opacity="0.85"/>
+      <ellipse cx="24.5" cy="21.4" rx="1.9" ry="1" fill="#f472b6" opacity="0.85"/>
+      <path d="M16 21.8 Q18 23.8 20 21.8" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M27.5 4.5 L28.7 7.2 L31.5 8 L28.7 8.9 L27.5 11.5 L26.3 8.9 L23.5 8 L26.3 7.2 Z" fill="#fde047"/>
+    </symbol>
+
+    <!-- 8. 일일 챌린지: 미소 짓는 민트 스탬프 캘린더 -->
+    <symbol id="ico-mode-daily" viewBox="0 0 36 36">
+      <rect x="5" y="8" width="26" height="23.5" rx="6.5" fill="#059669" stroke="#0f172a" stroke-width="2.2"/>
+      <rect x="5" y="7" width="26" height="22" rx="6.5" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+      <path d="M5 13.5 Q5 7 11.5 7 L24.5 7 Q31 7 31 13.5 L31 14.5 L5 14.5 Z" fill="#34d399" stroke="#0f172a" stroke-width="2"/>
+      <rect x="10.5" y="3.5" width="3.6" height="6.5" rx="1.8" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/>
+      <rect x="21.9" y="3.5" width="3.6" height="6.5" rx="1.8" fill="#fde047" stroke="#0f172a" stroke-width="1.6"/>
+      <circle cx="14" cy="20.5" r="1.7" fill="#0f172a"/><circle cx="22" cy="20.5" r="1.7" fill="#0f172a"/>
+      <circle cx="13.5" cy="20" r="0.6" fill="#fff"/><circle cx="21.5" cy="20" r="0.6" fill="#fff"/>
+      <ellipse cx="11.2" cy="22.8" rx="1.8" ry="1" fill="#fb7185" opacity="0.75"/>
+      <ellipse cx="24.8" cy="22.8" rx="1.8" ry="1" fill="#fb7185" opacity="0.75"/>
+      <path d="M16 23.2 Q18 25.2 20 23.2" fill="none" stroke="#0f172a" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 9. 타임어택: 통통 알람 시계 버디 -->
+    <symbol id="ico-mode-time" viewBox="0 0 36 36">
+      <circle cx="9.5" cy="9.5" r="4.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="26.5" cy="9.5" r="4.5" fill="#fde047" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="18" cy="20" r="11.8" fill="#fb923c" stroke="#0f172a" stroke-width="2.2"/>
+      <circle cx="18" cy="20" r="8.6" fill="#fff7ed" stroke="#0f172a" stroke-width="1.6"/>
+      <path d="M18 14 L18 19.6 L22 21.5" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14.5" cy="21" r="1.3" fill="#0f172a"/><circle cx="21.5" cy="21" r="1.3" fill="#0f172a"/>
+      <ellipse cx="12.5" cy="23" rx="1.5" ry="0.9" fill="#fb7185" opacity="0.75"/>
+      <ellipse cx="23.5" cy="23" rx="1.5" ry="0.9" fill="#fb7185" opacity="0.75"/>
+      <path d="M16.5 23.8 Q18 25.2 19.5 23.8" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 10. 1:1 대결: 불꽃 크로스 소드 & 반짝 별 -->
+    <symbol id="ico-quick-pvp" viewBox="0 0 36 36">
+      <path d="M7 7 L25 25" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+      <path d="M7 7 L25 25" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+      <path d="M29 7 L11 25" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/>
+      <path d="M29 7 L11 25" stroke="#ffe4e6" stroke-width="2" stroke-linecap="round"/>
+      <path d="M21 28 L29 20" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M15 28 L7 20" stroke="#fbbf24" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="28" cy="28" r="2.6" fill="#f97316" stroke="#0f172a" stroke-width="1.5"/>
+      <circle cx="8" cy="28" r="2.6" fill="#f97316" stroke="#0f172a" stroke-width="1.5"/>
+      <path d="M18 10.5 L19.8 14.8 L24.2 16 L19.8 17.4 L18 21.8 L16.2 17.4 L11.8 16 L16.2 14.8 Z" fill="#fde047" stroke="#b45309" stroke-width="1.2"/>
+    </symbol>
+
+    <!-- 11. 스킨: 웃는 캔디 팔레트 -->
+    <symbol id="ico-quick-skin" viewBox="0 0 36 36">
+      <path d="M18 5.5 C10.5 5.5 4.8 11.2 4.8 18.2 C4.8 25.5 10.5 30.8 17.8 30.8 C20.4 30.8 21.8 29.2 21.8 27.4 C21.8 26 20.8 25.2 20.8 24.2 C20.8 22.8 22 22 23.6 22 L26.5 22 C29.8 22 31.5 19.6 31.5 16.5 C31.5 10.2 25.5 5.5 18 5.5 Z" fill="#fef3c7" stroke="#0f172a" stroke-width="2.2"/>
+      <circle cx="11.5" cy="14" r="2.6" fill="#fb7185" stroke="#0f172a" stroke-width="1.3"/>
+      <circle cx="18" cy="10.8" r="2.6" fill="#38bdf8" stroke="#0f172a" stroke-width="1.3"/>
+      <circle cx="24.5" cy="13.5" r="2.6" fill="#34d399" stroke="#0f172a" stroke-width="1.3"/>
+      <circle cx="11.8" cy="21" r="2.3" fill="#c084fc" stroke="#0f172a" stroke-width="1.3"/>
+      <circle cx="17" cy="21" r="1.4" fill="#0f172a"/><circle cx="21.5" cy="21" r="1.4" fill="#0f172a"/>
+      <path d="M18 23.4 Q19.2 24.8 20.6 23.4" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 12. 순위: 미소 짓는 황금 트로피 버디 -->
+    <symbol id="ico-quick-rank" viewBox="0 0 36 36">
+      <path d="M9 10 C4.5 10 4.5 18.5 10.5 19" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M27 10 C31.5 10 31.5 18.5 25.5 19" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M9.5 6.5 L26.5 6.5 L25 18.5 C24.5 23 21.8 25.5 18 25.5 C14.2 25.5 11.5 23 11 18.5 Z" fill="#fde047" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="15.5" y="25" width="5" height="4" fill="#f59e0b" stroke="#0f172a" stroke-width="1.8"/>
+      <rect x="11" y="28.5" width="14" height="3.8" rx="1.8" fill="#fb923c" stroke="#0f172a" stroke-width="1.8"/>
+      <circle cx="15" cy="14.5" r="1.6" fill="#0f172a"/><circle cx="21" cy="14.5" r="1.6" fill="#0f172a"/>
+      <circle cx="14.5" cy="14" r="0.55" fill="#fff"/><circle cx="20.5" cy="14" r="0.55" fill="#fff"/>
+      <ellipse cx="13" cy="16.8" rx="1.6" ry="0.9" fill="#fb7185" opacity="0.8"/>
+      <ellipse cx="23" cy="16.8" rx="1.6" ry="0.9" fill="#fb7185" opacity="0.8"/>
+      <path d="M16.5 17.5 Q18 19.2 19.5 17.5" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 13. 업적: 별빛 리본 메달 버디 -->
+    <symbol id="ico-quick-achieve" viewBox="0 0 36 36">
+      <polygon points="11,4 17,4 19,16 13,16" fill="#38bdf8" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="19,4 25,4 23,16 17,16" fill="#fb7185" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="18" cy="22.5" r="9.8" fill="#fde047" stroke="#0f172a" stroke-width="2.2"/>
+      <circle cx="18" cy="22.5" r="7" fill="#fbbf24" opacity="0.55"/>
+      <circle cx="15" cy="21.5" r="1.5" fill="#0f172a"/><circle cx="21" cy="21.5" r="1.5" fill="#0f172a"/>
+      <circle cx="14.5" cy="21" r="0.55" fill="#fff"/><circle cx="20.5" cy="21" r="0.55" fill="#fff"/>
+      <ellipse cx="12.8" cy="23.8" rx="1.5" ry="0.9" fill="#fb7185" opacity="0.8"/>
+      <ellipse cx="23.2" cy="23.8" rx="1.5" ry="0.9" fill="#fb7185" opacity="0.8"/>
+      <path d="M16.5 24.4 Q18 26 19.5 24.4" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- 14. 출석: 황금별 도장 수첩 -->
+    <symbol id="ico-quick-calendar" viewBox="0 0 36 36">
+      <rect x="6" y="7" width="24" height="23.5" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>
+      <path d="M6 13 Q6 7 12 7 L24 7 Q30 7 30 13 L30 14 L6 14 Z" fill="#fb7185" stroke="#0f172a" stroke-width="2"/>
+      <path d="M18 16 L19.8 19.8 L24 20.3 L20.8 23.1 L21.7 27.2 L18 25.1 L14.3 27.2 L15.2 23.1 L12 20.3 L16.2 19.8 Z" fill="#fde047" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- 15. 홈 버튼: 귀여운 2.5D 미니 하우스 -->
+    <symbol id="ico-home" viewBox="0 0 36 36">
+      <rect x="8.5" y="16" width="19" height="14.5" rx="4" fill="#7dd3fc" stroke="#0f172a" stroke-width="2.2"/>
+      <path d="M4.5 18.5 L18 6 L31.5 18.5 Z" fill="#fb7185" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="14.5" y="21.5" width="7" height="9" rx="3" fill="#fde047" stroke="#0f172a" stroke-width="1.8"/>
+    </symbol>
+
+    <!-- 16. 사운드/BGM 버튼: 통통 음표 버디 -->
+    <symbol id="ico-music" viewBox="0 0 36 36">
+      <path d="M15 24 L15 9.5 L28 6.5 L28 21" fill="none" stroke="#c084fc" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="11.5" cy="25" rx="5.2" ry="4" transform="rotate(-14 11.5 25)" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+      <ellipse cx="24.5" cy="22" rx="5.2" ry="4" transform="rotate(-14 24.5 22)" fill="#f472b6" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="10.2" cy="24" r="1.1" fill="#fff" opacity="0.75"/>
+      <circle cx="23.2" cy="21" r="1.1" fill="#fff" opacity="0.75"/>
+    </symbol>
+  </svg>
+
+  <!-- 🎬 심플 인트로 스플래시 (1.6초 자동 전환 / 탭 시 즉시 스킵) -->
+  <div id="introOverlay" class="intro-overlay" role="presentation">
+    <div class="intro-content">
+      <div class="intro-logo-grid" aria-hidden="true">
+        <span class="intro-cube c1"></span>
+        <span class="intro-cube c2"></span>
+        <span class="intro-cube c3"></span>
+        <span class="intro-cube c4"></span>
+      </div>
+      <div class="pb-logo intro-pb" aria-label="POP BEAT!">
+        <span class="pb-word pb-pop">
+          <span class="pb-char c1" style="--i:0">P</span>
+          <span class="pb-char c2" style="--i:1">O</span>
+          <span class="pb-char c3" style="--i:2">P</span>
+        </span>
+        <span class="pb-word pb-beat">
+          <span class="pb-char c4" style="--i:3">B</span>
+          <span class="pb-char c5" style="--i:4">E</span>
+          <span class="pb-char c6" style="--i:5">A</span>
+          <span class="pb-char c7" style="--i:6">T</span>
+          <span class="pb-char c8 pb-bang" style="--i:7">!</span>
+        </span>
+        <span class="pb-note n1" aria-hidden="true">♪</span>
+        <span class="pb-note n2" aria-hidden="true">✦</span>
+        <span class="pb-note n3" aria-hidden="true">♫</span>
+      </div>
+      <div class="intro-sub">팝비트 · RHYTHM PUZZLE ARCADE</div>
+      <button id="introStartBtn" class="intro-start-btn" type="button">🔊 터치해서 음악과 함께 시작</button>
+      <div id="introTapHint" class="intro-tap-hint">경쾌한 BGM으로 바로 입장합니다</div>
+    </div>
+  </div>
+
+  <!-- 🏠 메인 타이틀 메뉴 화면 -->
+  <div id="menuOverlay" class="menu-overlay hidden" role="dialog" aria-label="메인 메뉴">
+    <div class="menu-shell">
+      <div class="menu-top-actions">
+        <button id="btnMenuBgmPill" class="menu-bgm-pill" type="button" title="BGM 재생 상태">
+          <span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="menuBgmPillText">🔊 음악 켜기 (터치)</span>
+        </button>
+        <div class="menu-top-right">
+          <button id="btnMenuSound" class="icon-btn" title="사운드 & BGM" aria-label="사운드 설정"><svg class="cute-ico hud-ico"><use href="#ico-music"/></svg></button>
+          <button id="btnMenuHelp" class="icon-btn" title="게임 방법 & 룰" aria-label="게임 방법">?</button>
+        </div>
+      </div>
+
+      <div class="menu-hero">
+        <div class="menu-logo-badge" aria-hidden="true">
+          <span class="mini-c c1"></span><span class="mini-c c2"></span>
+          <span class="mini-c c3"></span><span class="mini-c c4"></span>
+        </div>
+        <h1 id="menuBrandLogo" class="pb-logo menu-pb" aria-label="POP BEAT!" title="톡톡 터치해 보세요!">
+          <span class="pb-word pb-pop">
+            <span class="pb-char c1" style="--i:0">P</span>
+            <span class="pb-char c2" style="--i:1">O</span>
+            <span class="pb-char c3" style="--i:2">P</span>
+          </span>
+          <span class="pb-word pb-beat">
+            <span class="pb-char c4" style="--i:3">B</span>
+            <span class="pb-char c5" style="--i:4">E</span>
+            <span class="pb-char c6" style="--i:5">A</span>
+            <span class="pb-char c7" style="--i:6">T</span>
+            <span class="pb-char c8 pb-bang" style="--i:7">!</span>
+          </span>
+          <span class="pb-note n1" aria-hidden="true">♪</span>
+          <span class="pb-note n2" aria-hidden="true">✦</span>
+          <span class="pb-note n3" aria-hidden="true">♫</span>
+        </h1>
+        <p class="menu-tagline"><span class="pb-kr-badge">팝비트</span> 리듬에 맞춰 블록을 채우고 콤보를 터뜨리세요</p>
+
+        <div class="menu-summary-pills">
+          <span class="menu-stat-pill">👑 <strong id="menuBestScore">0</strong></span>
+          <span class="menu-stat-pill">🔥 <strong id="menuBestCombo">x0</strong></span>
+          <span class="menu-stat-pill">🏅 <strong id="menuAchieveStat">0/10</strong></span>
+          <button id="btnMenuMissions" class="menu-stat-pill menu-mission-pill" type="button" title="오늘의 미션 & 내 전적">
+            🎯 <strong id="menuMissionStat">0/3</strong>
+            <span id="menuMissionDot" class="mission-dot hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-modes">
+        <button id="btnMenuClassic" class="menu-mode-card card-classic" type="button">
+          <span class="menu-mode-ico"><svg class="cute-ico mode-ico"><use href="#ico-mode-classic"/></svg></span>
+          <div class="menu-mode-info">
+            <div class="menu-mode-head">
+              <span class="menu-mode-name">클래식 모드</span>
+              <span id="menuClassicTag" class="menu-mode-tag">PLAY</span>
+            </div>
+            <div class="menu-mode-desc">무한 점수 & 최대 콤보 신기록 도전</div>
+          </div>
+          <span class="menu-mode-arrow">›</span>
+        </button>
+
+        <button id="btnMenuRogue" class="menu-mode-card card-rogue" type="button">
+          <span class="menu-mode-ico"><svg class="cute-ico mode-ico"><use href="#ico-mode-rogue"/></svg></span>
+          <div class="menu-mode-info">
+            <div class="menu-mode-head">
+              <span class="menu-mode-name">로그라이크 모드</span>
+              <span id="menuRogueTag" class="menu-mode-tag rogue">유물 3택1</span>
+            </div>
+            <div class="menu-mode-desc">매 라운드 유물 조합 & 보스 기믹 돌파</div>
+          </div>
+          <span class="menu-mode-arrow">›</span>
+        </button>
+
+        <button id="btnMenuDaily" class="menu-mode-card card-daily" type="button">
+          <span class="menu-mode-ico"><svg class="cute-ico mode-ico"><use href="#ico-mode-daily"/></svg></span>
+          <div class="menu-mode-info">
+            <div class="menu-mode-head">
+              <span class="menu-mode-name">오늘의 일일 챌린지</span>
+              <span id="menuDailyTag" class="menu-mode-tag daily">도전 가능</span>
+            </div>
+            <div id="menuDailyDesc" class="menu-mode-desc">매일 동일한 퍼즐 · 출석 스탬프 획득</div>
+          </div>
+          <span class="menu-mode-arrow">›</span>
+        </button>
+
+        <button id="btnMenuTime" class="menu-mode-card card-time" type="button">
+          <span class="menu-mode-ico"><svg class="cute-ico mode-ico"><use href="#ico-mode-time"/></svg></span>
+          <div class="menu-mode-info">
+            <div class="menu-mode-head">
+              <span class="menu-mode-name">타임어택 모드</span>
+              <span id="menuTimeTag" class="menu-mode-tag time">60초 + 연장</span>
+            </div>
+            <div class="menu-mode-desc">줄 클리어마다 시간 추가 · 초스피드 대결</div>
+          </div>
+          <span class="menu-mode-arrow">›</span>
+        </button>
+      </div>
+
+      <div class="menu-quick-grid menu-quick-5">
+        <button id="btnMenuPvp" class="menu-quick-btn pvp-quick" type="button"><svg class="cute-ico quick-ico"><use href="#ico-quick-pvp"/></svg><span>1:1대결</span></button>
+        <button id="btnMenuSkin" class="menu-quick-btn" type="button"><svg class="cute-ico quick-ico"><use href="#ico-quick-skin"/></svg><span>스킨</span></button>
+        <button id="btnMenuRank" class="menu-quick-btn" type="button"><svg class="cute-ico quick-ico"><use href="#ico-quick-rank"/></svg><span>순위</span></button>
+        <button id="btnMenuAchieve" class="menu-quick-btn" type="button"><svg class="cute-ico quick-ico"><use href="#ico-quick-achieve"/></svg><span>업적</span></button>
+        <button id="btnMenuCalendar" class="menu-quick-btn" type="button"><svg class="cute-ico quick-ico"><use href="#ico-quick-calendar"/></svg><span>출석</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- 상단 HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <button id="btnHome" class="icon-btn help-btn" title="메인 메뉴" aria-label="메인 메뉴"><svg class="cute-ico hud-ico"><use href="#ico-home"/></svg></button>
+        <div class="best-box" aria-label="최고 점수">
+          <span class="best-icon" aria-hidden="true"><svg class="cute-ico hud-ico"><use href="#ico-quick-rank"/></svg></span>
+          <div class="best-meta">
+            <span class="label">BEST</span>
+            <span id="bestScore" class="best-value">0</span>
+          </div>
+        </div>
+        <button id="btnHelp" class="icon-btn help-btn" title="게임 방법 및 룰" aria-label="게임 방법 및 룰">?</button>
+      </div>
+
+      <div class="hud-center">
+        <div id="scoreValue" class="score-value">0</div>
+        <div id="comboBadge" class="combo-badge hidden">COMBO x2</div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btnSkin" class="icon-btn" title="스킨 / 테마 변경" aria-label="스킨 및 테마 변경"><svg class="cute-ico hud-ico"><use href="#ico-quick-skin"/></svg></button>
+        <button id="btnUndo" class="icon-btn" title="한 수 되돌리기" aria-label="한 수 되돌리기">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14L4 9l5-5" />
+            <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+          </svg>
+          <span id="undoCount" class="btn-badge">2</span>
+        </button>
+        <button id="btnSound" class="icon-btn" title="효과음 켜기/끄기" aria-label="효과음 토글">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="iconSoundOff" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+        <button id="btnRestart" class="icon-btn" title="새 게임" aria-label="새 게임">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 모드 전환 + 순위·업적·공유 서브바 -->
+    <div class="mode-strip">
+      <div class="mode-pills" role="tablist" aria-label="게임 모드">
+        <button id="btnModeClassic" class="mode-pill active" data-mode="classic" role="tab" aria-selected="true">클래식</button>
+        <button id="btnModeRogue" class="mode-pill" data-mode="roguelike" role="tab" aria-selected="false">로그</button>
+        <button id="btnModeDaily" class="mode-pill" data-mode="daily" role="tab" aria-selected="false">일일</button>
+        <button id="btnModeTime" class="mode-pill" data-mode="timeattack" role="tab" aria-selected="false">⏱️타임</button>
+      </div>
+      <div class="social-pills">
+        <button id="btnRank" class="social-pill" title="점수 & 최대 콤보 순위" aria-label="순위표 열기">
+          <span>🏆</span>
+          <span id="topComboChip" class="combo-king-chip">🔥x0</span>
+        </button>
+        <button id="btnAchieve" class="social-pill achieve-pill" title="업적 & 해금 컬렉션" aria-label="업적 열기">
+          <span>🏅</span>
+          <span id="achieveChip" class="achieve-chip">0/10</span>
+        </button>
+        <button id="btnQuickShare" class="social-pill share-pill" title="내 기록 공유하기" aria-label="기록 공유하기">📤</button>
+      </div>
+    </div>
+
+    <!-- 📅 일일 챌린지 진행 바 (일일 모드 전용) -->
+    <section id="dailyBar" class="rogue-bar daily-bar hidden" aria-label="일일 챌린지 정보">
+      <div class="rogue-top">
+        <div class="rogue-round-wrap">
+          <span id="dailyDateBadge" class="daily-date-badge">📅 12/28</span>
+          <span id="dailyStreakTag" class="daily-streak-tag">🔥 0일 연속</span>
+        </div>
+        <div class="rogue-progress-text">
+          <span id="dailyGoalText">0 / 500점</span>
+        </div>
+        <div class="daily-right-wrap">
+          <span id="dailyMovesBadge" class="rogue-moves-badge">남은 20수</span>
+          <button id="btnOpenCalendar" class="calendar-mini-btn" type="button" title="출석 스탬프 달력">📆</button>
+        </div>
+      </div>
+      <div class="rogue-progress-track">
+        <div id="dailyProgressFill" class="rogue-progress-fill daily-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- 로그라이크 라운드 진행 & 보유 유물 바 (로그라이크 모드 전용) -->
+    <section id="rogueBar" class="rogue-bar hidden" aria-label="로그라이크 라운드 정보">
+      <div class="rogue-top">
+        <div class="rogue-round-wrap">
+          <span id="rogueRoundBadge" class="rogue-round-badge">R1</span>
+          <span id="rogueBossTag" class="rogue-boss-tag hidden">🧊 얼음 봉인</span>
+        </div>
+        <div class="rogue-progress-text">
+          <span id="rogueGoalText">0 / 110</span>
+        </div>
+        <div id="rogueMovesBadge" class="rogue-moves-badge">남은 12수</div>
+      </div>
+      <div class="rogue-progress-track">
+        <div id="rogueProgressFill" class="rogue-progress-fill" style="width: 0%"></div>
+      </div>
+      <div id="rogueRelicStrip" class="rogue-relic-strip">
+        <span class="rogue-relic-empty">라운드 클리어 시 유물 3택 1 획득!</span>
+      </div>
+    </section>
+
+    <!-- ⏱️ 타임어택 카운트다운 바 (타임어택 모드 전용) -->
+    <section id="timeBar" class="rogue-bar time-bar hidden" aria-label="타임어택 타이머">
+      <div class="rogue-top">
+        <div class="rogue-round-wrap">
+          <span class="time-mode-badge">⏱️ 타임어택</span>
+          <span id="timeStatusHint" class="time-hint">블록을 들면 시작!</span>
+        </div>
+        <span id="timeBonusTag" class="time-bonus-tag hidden">+3초!</span>
+        <span id="timeLeftText" class="time-left-text">60.0s</span>
+      </div>
+      <div class="rogue-progress-track">
+        <div id="timeProgressFill" class="rogue-progress-fill time-fill" style="width: 100%"></div>
+      </div>
+    </section>
+
+    <!-- ⚔️ 1:1 유저 대결(PvP) 실시간 줄다리기 바 + 상대 미니 보드 -->
+    <section id="pvpBar" class="rogue-bar pvp-bar hidden" aria-label="1:1 대결 현황">
+      <div class="pvp-bar-row">
+        <div class="pvp-bar-main">
+          <div class="pvp-bar-top">
+            <div class="pvp-side me">
+              <span class="pvp-side-name" id="pvpMyName">나</span>
+              <strong class="pvp-side-score" id="pvpMyScore">0</strong>
+            </div>
+            <div class="pvp-center-clock">
+              <span id="pvpClockText" class="pvp-clock-text">75.0s</span>
+              <span id="pvpAttackBadge" class="pvp-attack-badge">💥 0</span>
+            </div>
+            <div class="pvp-side opp">
+              <strong class="pvp-side-score" id="pvpOppScore">0</strong>
+              <span class="pvp-side-name" id="pvpOppName">상대</span>
+            </div>
+          </div>
+          <div class="pvp-tug-track">
+            <div id="pvpTugFill" class="pvp-tug-fill" style="width: 50%"></div>
+          </div>
+        </div>
+        <div id="pvpOppMiniWrap" class="pvp-opp-mini-wrap" title="상대방 실시간 8×8 보드">
+          <canvas id="pvpOppCanvas" width="104" height="104" aria-label="상대방 실시간 미니 보드"></canvas>
+          <span id="pvpOppMiniTag" class="pvp-mini-tag hidden">❄️</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 게임 캔버스 영역 (8x8 보드 + 하단 3슬롯 트레이) -->
+    <main class="stage" id="stage">
+      <canvas id="gameCanvas" aria-label="블록 퍼즐 게임 보드"></canvas>
+    </main>
+
+    <!-- 게임 오버 후 보드 확인용 플로팅 바 -->
+    <div id="gameOverPeekBar" class="peek-bar hidden" role="status">
+      <span class="peek-label">👀 보드 확인 중</span>
+      <div class="peek-actions">
+        <button id="btnPeekResult" class="peek-btn secondary" type="button">결과 창</button>
+        <button id="btnPeekRestart" class="peek-btn primary" type="button">다시 하기</button>
+      </div>
+    </div>
+
+    <!-- 아이템 모드 안내 배너 (활성화 시 표시) -->
+    <div id="itemBanner" class="item-banner hidden" role="status" aria-live="polite">
+      <span id="itemBannerText">대상을 선택하세요</span>
+      <button id="btnCancelItem" class="item-cancel-btn" type="button">취소</button>
+    </div>
+
+    <!-- 하단 5종 아이템 바 -->
+    <nav id="itemBar" class="item-bar" aria-label="게임 아이템">
+      <button class="item-btn" data-item="rotate" title="트레이 블록 90도 회전" aria-label="블록 회전">
+        <span class="item-emoji" aria-hidden="true"><svg class="cute-ico item-ico"><use href="#ico-rotate"/></svg></span>
+        <span class="item-name">회전</span>
+        <span class="item-count" data-count="rotate">3</span>
+      </button>
+      <button class="item-btn" data-item="bomb3" title="3x3 범위 폭탄" aria-label="3x3 폭탄">
+        <span class="item-emoji" aria-hidden="true"><svg class="cute-ico item-ico"><use href="#ico-bomb3"/></svg></span>
+        <span class="item-name item-size">3×3</span>
+        <span class="item-count" data-count="bomb3">2</span>
+      </button>
+      <button class="item-btn" data-item="bomb5" title="5x5 대형 폭탄" aria-label="5x5 폭탄">
+        <span class="item-emoji" aria-hidden="true"><svg class="cute-ico item-ico"><use href="#ico-bomb5"/></svg></span>
+        <span class="item-name item-size big">5×5</span>
+        <span class="item-count" data-count="bomb5">1</span>
+      </button>
+      <button class="item-btn" data-item="reroll" title="남은 블록 랜덤 교체" aria-label="랜덤 블록 교체">
+        <span class="item-emoji" aria-hidden="true"><svg class="cute-ico item-ico"><use href="#ico-reroll"/></svg></span>
+        <span class="item-name">교체</span>
+        <span class="item-count" data-count="reroll">2</span>
+      </button>
+      <button class="item-btn" data-item="laser" title="가로+세로 십자 레이저 제거" aria-label="십자 레이저">
+        <span class="item-emoji" aria-hidden="true"><svg class="cute-ico item-ico"><use href="#ico-laser"/></svg></span>
+        <span class="item-name">십자</span>
+        <span class="item-count" data-count="laser">1</span>
+      </button>
+    </nav>
+
+    <!-- 게임 오버 모달 -->
+    <div id="gameOverModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+      <div class="modal-card gameover-card">
+        <button id="btnCloseGameOver" class="close-btn modal-top-close" title="닫고 보드 확인" aria-label="닫고 보드 확인">✕</button>
+        <div id="newBestTag" class="new-best-tag hidden">🎉 NEW BEST!</div>
+        <h2 id="gameOverTitle" class="modal-title">게임 오버</h2>
+        <p id="gameOverSub" class="modal-sub">더 이상 놓을 수 있는 공간이 없습니다</p>
+        <div id="gameOverBgmTag" class="result-bgm-tag hidden"></div>
+        <div id="gameOverRankNote" class="rank-note hidden"></div>
+
+        <div class="result-grid">
+          <div class="result-item">
+            <span class="result-label">이번 점수</span>
+            <span id="finalScore" class="result-num highlight">0</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">최고 점수</span>
+            <span id="finalBest" class="result-num">0</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">제거한 줄</span>
+            <span id="finalLines" class="result-num">0</span>
+          </div>
+          <div class="result-item">
+            <span class="result-label">최대 콤보</span>
+            <span id="finalCombo" class="result-num">0</span>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-stack">
+          <button id="btnModalRescue" class="btn rescue hidden">💣 아이템으로 이어하기</button>
+          <button id="btnModalShare" class="btn share-btn">📤 결과 카드 공유하기</button>
+          <div class="modal-actions">
+            <button id="btnPeekBoard" class="btn secondary">👀 보드 보기</button>
+            <button id="btnModalUndo" class="btn secondary hidden">↩️ 되돌리기</button>
+            <button id="btnPlayAgain" class="btn primary">다시 플레이</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 스킨 & 테마 커스터마이징 모달 -->
+    <div id="skinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="skinModalTitle">
+      <div class="modal-card skin-card">
+        <div class="skin-header">
+          <h2 id="skinModalTitle" class="skin-title">스킨 & 테마</h2>
+          <button id="btnCloseSkin" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+
+        <!-- 실시간 미니 미리보기 -->
+        <div class="skin-preview-wrap">
+          <canvas id="skinPreviewCanvas" width="320" height="112" aria-label="선택한 스킨 미리보기"></canvas>
+          <div id="skinPreviewLabel" class="skin-preview-label">미드나잇 · 3D 글로시 · 비비드 기본</div>
+        </div>
+
+        <!-- 블록 표정 ON/OFF 토글 -->
+        <label class="skin-toggle-row" for="toggleFaces">
+          <span class="skin-toggle-label">👀 살아있는 블록 표정</span>
+          <input id="toggleFaces" class="skin-toggle-input" type="checkbox" checked />
+          <span class="skin-toggle-pill" aria-hidden="true"></span>
+        </label>
+
+        <!-- 카테고리 탭 -->
+        <div class="skin-tabs" role="tablist">
+          <button class="skin-tab active" data-tab="preset" role="tab" aria-selected="true">프리셋</button>
+          <button class="skin-tab" data-tab="bg" role="tab" aria-selected="false">배경</button>
+          <button class="skin-tab" data-tab="block" role="tab" aria-selected="false">블록</button>
+          <button class="skin-tab" data-tab="palette" role="tab" aria-selected="false">색상</button>
+          <button class="skin-tab" data-tab="board" role="tab" aria-selected="false">보드</button>
+        </div>
+
+        <!-- 옵션 그리드 -->
+        <div id="skinOptionsGrid" class="skin-grid"></div>
+
+        <div class="modal-actions skin-footer">
+          <button id="btnSkinDone" class="btn primary">완료</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 게임 룰 / 도움말 모달 -->
+    <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+      <div class="modal-card help-card">
+        <div class="skin-header">
+          <h2 id="helpModalTitle" class="skin-title">📖 게임 방법 & 룰</h2>
+          <button id="btnCloseHelp" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+
+        <div class="help-body">
+          <section class="help-section">
+            <h3 class="help-heading">🎯 기본 규칙</h3>
+            <ul class="help-list">
+              <li>하단 블록을 <strong>8×8 보드</strong>로 드래그해 배치하세요.</li>
+              <li><strong>가로 또는 세로 한 줄</strong>을 빈칸 없이 채우면 줄이 사라집니다.</li>
+              <li>하단의 블록 <strong>3개를 모두 놓으면</strong> 새 블록 3개가 등장합니다.</li>
+              <li>남은 블록 중 하나도 놓을 공간이 없으면 게임이 종료됩니다.</li>
+            </ul>
+          </section>
+
+          <section class="help-section">
+            <h3 class="help-heading">🔥 점수 & 콤보 보너스</h3>
+            <ul class="help-list">
+              <li><strong>다중 줄 클리어</strong>: 2줄(DOUBLE), 3줄(TRIPLE), 4줄+(MEGA) 동시 제거 시 대량 보너스!</li>
+              <li><strong>연속 콤보</strong>: 줄 제거 후 <strong>3수 이내</strong>에 다시 줄을 지우면 콤보(x2, x3…)가 유지됩니다.</li>
+              <li><strong>올 클리어</strong>: 보드를 완전히 비우면 <strong>+300점</strong> 보너스!</li>
+              <li><strong>아이템 충전</strong>: <strong>3줄 이상 동시 클리어</strong> 또는 <strong>올 클리어</strong> 시 랜덤 아이템 <strong>+1</strong> 지급 (최대 5개).</li>
+            </ul>
+          </section>
+
+          <section class="help-section">
+            <h3 class="help-heading">🎒 아이템 사용법</h3>
+            <div class="help-items">
+              <div class="help-item-row">
+                <span class="help-item-ico">🔄</span>
+                <div><strong>회전</strong> — 하단 블록을 90° 회전 (대칭 블록은 횟수 미차감)</div>
+              </div>
+              <div class="help-item-row">
+                <span class="help-item-ico">💣</span>
+                <div><strong>3×3 / 5×5 폭탄</strong> — 지정한 범위의 블록을 한 번에 폭발 제거</div>
+              </div>
+              <div class="help-item-row">
+                <span class="help-item-ico">🎲</span>
+                <div><strong>교체</strong> — 남아 있는 하단 블록을 새 랜덤 블록으로 교체</div>
+              </div>
+              <div class="help-item-row">
+                <span class="help-item-ico">⚡</span>
+                <div><strong>십자 레이저</strong> — 선택한 칸의 가로+세로 줄 전체 제거</div>
+              </div>
+              <div class="help-item-row">
+                <span class="help-item-ico">↩️</span>
+                <div><strong>되돌리기</strong> — 상단 버튼으로 직전 수(아이템 포함)를 최대 2회 취소</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="help-section">
+            <h3 class="help-heading">🎮 5가지 게임 모드</h3>
+            <div class="help-items">
+              <div class="help-item-row">
+                <span class="help-item-ico">🧩</span>
+                <div><strong>클래식</strong> — 시간 제한 없이 최고 점수와 최대 콤보 신기록에 도전</div>
+              </div>
+              <div class="help-item-row">
+                <span class="help-item-ico">⚔️</span>
+                <div><strong>로그라이크</strong> — 매 라운드 목표 달성 시 <strong>유물 카드 3택 1</strong>! 3라운드마다 <strong>보스 기믹</strong>(얼음·잠금·속공) 등장</div>
+              </div>
+              <div class="help-item-row">
+                <span class="help-item-ico">📅</span>
+                <div><strong>일일 챌린지</strong> — 매일 전 세계 동일한 퍼즐! 클리어 시 <strong>출석 스탬프 & 연속 기록</strong> 적립</div>
+              </div>
+              <div class="help-item-row">
+                <span class="help-item-ico">⏱️</span>
+                <div><strong>타임어택</strong> — 기본 60초! 줄 클리어마다 <strong>+3~+15초 연장</strong>(최대 90초)</div>
+              </div>
+              <div class="help-item-row">
+                <span class="help-item-ico">🥊</span>
+                <div><strong>유저 1:1 대결</strong> — 4자리 방 코드 실시간 대결(2줄+ 클리어 시 상대 보드에 <strong>❄️ 얼음 공격</strong>!) 또는 60초 <strong>동일 시드 도전장</strong> 링크 공유</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="help-section">
+            <h3 class="help-heading">💡 플레이 팁 & 사운드</h3>
+            <ul class="help-list">
+              <li>블록을 보드 위에 가져다 댔을 때 <strong>반짝이는 줄</strong>이 완성 예정 줄입니다.</li>
+              <li>놓을 곳이 없어져도 남은 아이템이 있다면 <strong>아이템으로 이어하기</strong>로 위기를 넘길 수 있어요.</li>
+              <li>게임 오버 창은 <strong>보드 확인 👀</strong> 버튼으로 닫고 왜 막혔는지 직접 볼 수 있습니다.</li>
+              <li>상단 <strong>🎨 스킨</strong>(업적으로 4종 해금)과 <strong>🎵 감정별 창작 BGM 12곡</strong>을 취향대로 즐겨보세요!</li>
+              <li><a href="./privacy.html" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800;">🔒 개인정보처리방침 (Privacy Policy)</a></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="modal-actions skin-footer">
+          <button id="btnReplayTutorial" class="btn secondary" type="button">👆 드래그 가이드 보기</button>
+          <button id="btnHelpDone" class="btn primary">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 사운드 & 배경음악(BGM) 설정 모달 -->
+    <div id="audioModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="audioModalTitle">
+      <div class="modal-card audio-card">
+        <div class="skin-header">
+          <h2 id="audioModalTitle" class="skin-title">🎵 사운드 & 배경음악</h2>
+          <button id="btnCloseAudio" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+
+        <label class="skin-toggle-row" for="toggleSfx">
+          <span class="skin-toggle-label">🔊 효과음 (SFX)</span>
+          <input id="toggleSfx" class="skin-toggle-input" type="checkbox" checked />
+          <span class="skin-toggle-pill" aria-hidden="true"></span>
+        </label>
+
+        <label class="skin-toggle-row" for="toggleVibrate">
+          <span class="skin-toggle-label">📳 진동 (햅틱 피드백)</span>
+          <input id="toggleVibrate" class="skin-toggle-input" type="checkbox" checked />
+          <span class="skin-toggle-pill" aria-hidden="true"></span>
+        </label>
+
+        <label class="skin-toggle-row" for="toggleBgm">
+          <span class="skin-toggle-label">🎶 배경음악 (BGM)</span>
+          <input id="toggleBgm" class="skin-toggle-input" type="checkbox" checked />
+          <span class="skin-toggle-pill" aria-hidden="true"></span>
+        </label>
+
+        <label class="skin-toggle-row" for="toggleSynesthesia">
+          <span class="skin-toggle-label">🎹 공감각 하모니 (BGM 화음 연동)</span>
+          <input id="toggleSynesthesia" class="skin-toggle-input" type="checkbox" checked />
+          <span class="skin-toggle-pill" aria-hidden="true"></span>
+        </label>
+
+        <div class="volume-row">
+          <span class="volume-label">BGM 볼륨</span>
+          <input id="bgmVolumeSlider" class="volume-slider" type="range" min="0" max="100" value="55" aria-label="배경음악 볼륨" />
+          <span id="bgmVolumeText" class="volume-val">55%</span>
+        </div>
+
+        <div class="bgm-section-header">
+          <span class="bgm-section-title">창작 감정 BGM (8곡)</span>
+          <button id="btnBgmShuffle" class="bgm-shuffle-btn" type="button">🔀 다음 랜덤곡</button>
+        </div>
+
+        <div class="bgm-smart-row">
+          <button id="btnBgmRandom" class="bgm-smart-btn selected" type="button">
+            <span>🎲</span>
+            <div>
+              <div class="bgm-track-name">모드별 랜덤</div>
+              <div id="bgmRandomSub" class="bgm-track-desc">메인 경쾌 · 게임 감정 랜덤</div>
+            </div>
+          </button>
+          <button id="btnBgmAuto" class="bgm-smart-btn" type="button">
+            <span>✨</span>
+            <div>
+              <div class="bgm-track-name">스킨 연동</div>
+              <div id="bgmAutoSub" class="bgm-track-desc">스킨 추천 자동</div>
+            </div>
+          </button>
+        </div>
+
+        <div id="bgmTrackGrid" class="bgm-grid"></div>
+
+        <div class="modal-actions skin-footer">
+          <button id="btnAudioDone" class="btn primary">완료</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🃏 로그라이크 유물 3택 1 모달 -->
+    <div id="relicModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="relicModalTitle">
+      <div class="modal-card relic-card">
+        <div class="relic-header">
+          <div id="relicRoundClearTag" class="new-best-tag">🎉 ROUND 1 CLEAR!</div>
+          <h2 id="relicModalTitle" class="modal-title">유물 카드 1개 선택</h2>
+          <p class="modal-sub">이번 런 동안 계속 발동되는 패시브 능력을 고르세요</p>
+        </div>
+        <div id="relicChoiceList" class="relic-choice-list"></div>
+      </div>
+    </div>
+
+    <!-- 🏆 점수 & 최대 콤보 순위표 모달 -->
+    <div id="rankModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rankModalTitle">
+      <div class="modal-card rank-card">
+        <div class="skin-header">
+          <div class="rank-title-wrap">
+            <h2 id="rankModalTitle" class="skin-title">🏆 순위 & 콤보 킹</h2>
+            <span id="rankStatusPill" class="rank-status-pill">LIVE</span>
+          </div>
+          <button id="btnCloseRank" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+
+        <!-- 닉네임 + 현재 기록 즉시 등록 -->
+        <div class="nick-row">
+          <input id="nicknameInput" class="nick-input" type="text" maxlength="14" placeholder="닉네임 입력 (최대 14자)" aria-label="닉네임" />
+          <button id="btnSubmitScore" class="nick-submit-btn" type="button">기록 등록</button>
+        </div>
+
+        <!-- 최대 콤보 킹 배너 -->
+        <div id="comboKingBanner" class="combo-king-banner">
+          <span>🔥 현재 최대 콤보 킹</span>
+          <strong id="comboKingText">기록 없음 — 첫 도전자 되어보세요!</strong>
+        </div>
+
+        <!-- 5개 순위 탭 -->
+        <div class="rank-tabs rank-tabs-5" role="tablist">
+          <button class="rank-tab active" data-rank-tab="classic" role="tab" aria-selected="true">클래식</button>
+          <button class="rank-tab" data-rank-tab="roguelike" role="tab" aria-selected="false">로그</button>
+          <button class="rank-tab" data-rank-tab="daily" role="tab" aria-selected="false">일일</button>
+          <button class="rank-tab" data-rank-tab="timeattack" role="tab" aria-selected="false">⏱️타임</button>
+          <button class="rank-tab" data-rank-tab="combo" role="tab" aria-selected="false">🔥콤보</button>
+        </div>
+
+        <div id="rankList" class="rank-list"></div>
+
+        <div class="modal-actions skin-footer">
+          <button id="btnRankShare" class="btn share-btn">📤 내 기록 공유</button>
+          <button id="btnRankDone" class="btn primary">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 📆 일일 챌린지 출석 스탬프 달력 모달 -->
+    <div id="calendarModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="calendarModalTitle">
+      <div class="modal-card calendar-card">
+        <div class="skin-header">
+          <h2 id="calendarModalTitle" class="skin-title">📆 일일 챌린지 달력</h2>
+          <button id="btnCloseCalendar" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+        <div class="cal-stats">
+          <div class="cal-stat">
+            <span class="cal-stat-label">이번 달 스탬프</span>
+            <strong id="calMonthStamps" class="cal-stat-val">0</strong>
+          </div>
+          <div class="cal-stat">
+            <span class="cal-stat-label">현재 연속</span>
+            <strong id="calCurStreak" class="cal-stat-val fire">🔥 0일</strong>
+          </div>
+          <div class="cal-stat">
+            <span class="cal-stat-label">최고 연속</span>
+            <strong id="calBestStreak" class="cal-stat-val">0일</strong>
+          </div>
+        </div>
+        <div id="calMonthLabel" class="cal-month-label">2026년 12월</div>
+        <div class="cal-weekdays">
+          <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+        <div class="modal-actions skin-footer">
+          <button id="btnCalendarDone" class="btn primary">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🏅 업적 & 스킨 해금 컬렉션 모달 -->
+    <div id="achieveModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="achieveModalTitle">
+      <div class="modal-card achieve-card">
+        <div class="skin-header">
+          <div class="rank-title-wrap">
+            <h2 id="achieveModalTitle" class="skin-title">🏅 업적 & 해금</h2>
+            <span id="achieveCountPill" class="rank-status-pill">0 / 10</span>
+          </div>
+          <button id="btnCloseAchieve" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+        <p class="achieve-sub">업적을 달성하면 특별한 프리미엄 스킨이 해금됩니다!</p>
+        <div id="achieveList" class="achieve-list"></div>
+        <div class="modal-actions skin-footer">
+          <button id="btnAchieveDone" class="btn primary">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⚔️ 유저 1:1 대결 (PvP) 로비 모달 -->
+    <div id="pvpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pvpModalTitle">
+      <div class="modal-card pvp-card">
+        <div class="skin-header">
+          <h2 id="pvpModalTitle" class="skin-title">⚔️ 유저 1:1 대결</h2>
+          <button id="btnClosePvp" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+
+        <div class="nick-row">
+          <input id="pvpNickInput" class="nick-input" type="text" maxlength="14" placeholder="대결 닉네임 (최대 14자)" aria-label="대결 닉네임" />
+        </div>
+
+        <div class="pvp-tabs pvp-tabs-3" role="tablist">
+          <button class="pvp-tab active" data-pvp-tab="bot" role="tab" aria-selected="true">🤖 AI 봇 대결</button>
+          <button class="pvp-tab" data-pvp-tab="live" role="tab" aria-selected="false">🔥 실시간 방</button>
+          <button class="pvp-tab" data-pvp-tab="challenge" role="tab" aria-selected="false">🔗 도전장</button>
+        </div>
+
+        <!-- 탭 0: 🤖 AI 봇 1:1 실시간 대결 (혼자서도 즉시!) -->
+        <div id="pvpBotPane" class="pvp-pane">
+          <p class="pvp-desc">친구 없이도 바로 <strong>60초 실시간 1:1 얼음 대결</strong>! 2줄+ 클리어하면 AI 봇이 경직되고, 방심하면 얼음 방해가 날아옵니다.</p>
+          <div id="pvpRecordSummary" class="pvp-record-pill">⚔️ 내 1:1 전적: 0승 0무 0패 (승률 0%)</div>
+          <div class="bot-tier-list">
+            <button class="bot-tier-card tier-easy" data-bot-tier="easy" type="button">
+              <span class="bot-tier-ico">🟢</span>
+              <div class="bot-tier-info">
+                <div class="bot-tier-top"><strong>슬라임 봇</strong><span class="bot-tier-badge">Lv.1 입문</span></div>
+                <div class="bot-tier-desc">천천히 점수를 쌓고 가끔 1칸 얼음 공격</div>
+              </div>
+              <span class="menu-mode-arrow">›</span>
+            </button>
+            <button class="bot-tier-card tier-normal" data-bot-tier="normal" type="button">
+              <span class="bot-tier-ico">🔵</span>
+              <div class="bot-tier-info">
+                <div class="bot-tier-top"><strong>비트 봇</strong><span class="bot-tier-badge normal">Lv.2 실전</span></div>
+                <div class="bot-tier-desc">꾸준한 콤보와 2칸 얼음 공격으로 압박</div>
+              </div>
+              <span class="menu-mode-arrow">›</span>
+            </button>
+            <button class="bot-tier-card tier-hard" data-bot-tier="hard" type="button">
+              <span class="bot-tier-ico">🔴</span>
+              <div class="bot-tier-info">
+                <div class="bot-tier-top"><strong>마스터 봇</strong><span class="bot-tier-badge hard">Lv.3 고수</span></div>
+                <div class="bot-tier-desc">초고속 폭풍 콤보 & 강력한 연쇄 얼음 공격!</div>
+              </div>
+              <span class="menu-mode-arrow">›</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 탭 1: 실시간 1:1 방 대결 -->
+        <div id="pvpLivePane" class="pvp-pane hidden">
+          <p class="pvp-desc">4자리 코드로 친구와 동시에 붙습니다! 2줄 이상 클리어 시 상대 보드에 <strong>🧊 얼음 방해 블록</strong>을 발사합니다.</p>
+
+          <div id="pvpRoomWaiting" class="pvp-waiting-box hidden">
+            <div class="pvp-wait-label">방 코드 (친구에게 알려주세요)</div>
+            <div id="pvpRoomCodeText" class="pvp-code-big">0000</div>
+            <div class="pvp-wait-status">⏳ 상대 입장 대기 중...</div>
+            <div class="modal-actions">
+              <button id="btnShareRoomInvite" class="btn share-btn" type="button">📤 초대 링크 공유</button>
+              <button id="btnCancelRoom" class="btn secondary" type="button">취소</button>
+            </div>
+          </div>
+
+          <div id="pvpRoomIdle" class="pvp-idle-box">
+            <button id="btnCreateRoom" class="btn primary pvp-big-btn" type="button">🏠 새 대결 방 만들기 (75초)</button>
+            <div class="pvp-divider"><span>또는 친구 방 입장</span></div>
+            <div class="nick-row">
+              <input id="pvpJoinCodeInput" class="nick-input" type="text" inputmode="numeric" maxlength="6" placeholder="4자리 방 코드 (예: 4821)" aria-label="방 코드 입력" />
+              <button id="btnJoinRoom" class="nick-submit-btn" type="button">입장</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 탭 2: 링크 도전장 (동일 시드 1:1) -->
+        <div id="pvpChallengePane" class="pvp-pane hidden">
+          <p class="pvp-desc">내가 먼저 <strong>60초 동일 시드</strong> 판을 플레이해 기록을 남기고, 친구에게 링크를 보내 같은 블록 순서로 승부합니다!</p>
+          <button id="btnStartChallengeCreate" class="btn rescue pvp-big-btn" type="button">⚡ 60초 도전장 판 만들기</button>
+          <div class="pvp-divider"><span>또는 받은 도전장 코드 입력</span></div>
+          <div class="nick-row">
+            <input id="pvpChallengeCodeInput" class="nick-input" type="text" maxlength="10" placeholder="도전장 코드 (예: AB12CD)" aria-label="도전장 코드" />
+            <button id="btnJoinChallenge" class="nick-submit-btn" type="button">도전!</button>
+          </div>
+          <div id="pvpChallengePreview" class="pvp-challenge-preview hidden">
+            <div id="pvpChallengeInfo" class="pvp-ch-info"></div>
+            <button id="btnAcceptChallenge" class="btn primary" type="button">⚔️ 이 도전장 수락하고 시작!</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🏆 PvP 대결 결과 모달 -->
+    <div id="pvpResultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pvpResultTitle">
+      <div class="modal-card">
+        <div id="pvpResultBadge" class="new-best-tag">🏆 VICTORY!</div>
+        <h2 id="pvpResultTitle" class="modal-title">대결 승리!</h2>
+        <p id="pvpResultSub" class="modal-sub">멋진 승부였습니다!</p>
+        <div id="pvpResultBgmTag" class="result-bgm-tag hidden"></div>
+
+        <div class="pvp-vs-grid">
+          <div class="pvp-vs-box me">
+            <span class="pvp-vs-who" id="pvpResMyName">나</span>
+            <strong class="pvp-vs-num" id="pvpResMyScore">0</strong>
+            <span class="pvp-vs-meta" id="pvpResMyMeta">🔥 x0</span>
+          </div>
+          <div class="pvp-vs-sep">VS</div>
+          <div class="pvp-vs-box opp">
+            <span class="pvp-vs-who" id="pvpResOppName">상대</span>
+            <strong class="pvp-vs-num" id="pvpResOppScore">0</strong>
+            <span class="pvp-vs-meta" id="pvpResOppMeta">🔥 x0</span>
+          </div>
+        </div>
+
+        <div class="modal-actions modal-actions-stack">
+          <button id="btnPvpResultShare" class="btn share-btn" type="button">📤 도전장 링크 / 결과 공유</button>
+          <div class="modal-actions">
+            <button id="btnPvpRematch" class="btn secondary" type="button">⚔️ 다시 대결</button>
+            <button id="btnPvpHome" class="btn primary" type="button">🏠 메뉴로</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🎯 오늘의 데일리 미션 & 📊 내 전적 모달 -->
+    <div id="missionModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="missionModalTitle">
+      <div class="modal-card mission-card">
+        <div class="skin-header">
+          <div class="rank-title-wrap">
+            <h2 id="missionModalTitle" class="skin-title">🎯 오늘의 미션 & 전적</h2>
+            <span id="missionCountPill" class="rank-status-pill">0 / 3</span>
+          </div>
+          <button id="btnCloseMission" class="close-btn" aria-label="닫기">✕</button>
+        </div>
+
+        <!-- 📊 내 전적 프로필 카드 -->
+        <div class="profile-box">
+          <div class="profile-head">
+            <span id="profileRankTitle" class="profile-rank-badge">🌱 퍼즐 새싹</span>
+            <span id="profilePvpRate" class="profile-pvp-badge">⚔️ 1:1 승률 0%</span>
+          </div>
+          <div class="profile-stats-grid">
+            <div class="profile-stat">
+              <span>총 플레이</span>
+              <strong id="profGames">0판</strong>
+            </div>
+            <div class="profile-stat">
+              <span>누적 클리어</span>
+              <strong id="profLines">0줄</strong>
+            </div>
+            <div class="profile-stat">
+              <span>1:1 전적</span>
+              <strong id="profPvpRec">0승 0패</strong>
+            </div>
+            <div class="profile-stat">
+              <span>최고 콤보</span>
+              <strong id="profCombo">x0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission-section-title">📅 오늘의 데일리 퀘스트 (매일 자정 갱신)</div>
+        <div id="missionList" class="mission-list"></div>
+
+        <div class="modal-actions skin-footer">
+          <button id="btnMissionDone" class="btn primary">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- 새 게임 확인 모달 -->
+    <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-card compact">
+        <h2 id="confirmTitle" class="modal-title">새 게임 시작</h2>
+        <p class="modal-sub">현재 진행 중인 판을 초기화할까요?</p>
+        <div class="modal-actions">
+          <button id="btnCancelRestart" class="btn secondary">취소</button>
+          <button id="btnConfirmRestart" class="btn primary">초기화</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

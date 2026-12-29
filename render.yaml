@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pop-beat-game
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: "python server.py"
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
